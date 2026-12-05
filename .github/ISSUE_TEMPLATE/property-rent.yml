@@ -1,0 +1,61 @@
+name: Аренда недвижимости
+description: Арендовать или сдать дом, квартиру, помещение в ТЦ или землю (Статья 4.1.4, ЗК16.5)
+title: "[Аренда] "
+labels: ["сделка", "аренда", "GoBank", "route:gobank"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Аренда недвижимости оформляется только в GoBank (ЗК16.5). Договор аренды хранится в GoBank и содержит: объект, арендодателя, арендатора, срок и ставку. Для частного имущества ставка договорная; для государственного — по ставкам GoBank.
+
+        **Куда идёт заявка:** → **GoBank** (Проспект Мира, д. 1, метка «GoBank») → после оформления → **Регистратор** вносит запись об аренде в `Реестры/Граждане/` (ЗК16.6). Срок — 3 рабочих дня (ЗК7.6).
+  - type: dropdown
+    id: object_kind
+    attributes:
+      label: Что сдаёте / арендуете
+      options:
+        - Квартира
+        - Дом или здание
+        - Помещение в торговом центре
+        - Земельный участок
+    validations:
+      required: true
+  - type: input
+    id: landlord
+    attributes:
+      label: Арендодатель (ник)
+    validations:
+      required: true
+  - type: input
+    id: tenant
+    attributes:
+      label: Арендатор (ник)
+    validations:
+      required: true
+  - type: textarea
+    id: object
+    attributes:
+      label: Объект
+      description: Адрес или координаты, номер квартиры/этаж, название ТЦ.
+    validations:
+      required: true
+  - type: input
+    id: rate
+    attributes:
+      label: Ставка (Изумруды за период)
+    validations:
+      required: true
+  - type: input
+    id: term
+    attributes:
+      label: Срок аренды
+      description: Например, «до 01.01.2027».
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Подтверждение
+      options:
+        - label: Договор аренды оформляется через GoBank (ЗК16.5), ставка и срок указаны выше.
+          required: true

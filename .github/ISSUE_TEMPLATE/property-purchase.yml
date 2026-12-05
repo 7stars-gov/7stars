@@ -1,0 +1,60 @@
+name: Покупка недвижимости
+description: Купить дом, квартиру, помещение в ТЦ или землю (Статья 4.1.4, ЗК16.4)
+title: "[Покупка] "
+labels: ["сделка", "покупка", "GoBank", "route:gobank"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Покупка недвижимости оформляется только в GoBank (ЗК16.4). После сделки GoBank передаёт сведения Регистратору (ЗК16.6), и право собственности возникает после регистрации (Статья 4.1.4 Конституции).
+        Взнос за переоформление — 4 Изумруда (ЗК6.2).
+
+        **Куда идёт заявка:** → **GoBank** (Проспект Мира, д. 1, метка «GoBank») → после сделки → **Регистратор** вносит запись в `Реестры/Граждане/` и Адресный реестр. Срок — 3 рабочих дня (ЗК7.6).
+  - type: dropdown
+    id: object_kind
+    attributes:
+      label: Что покупаете
+      options:
+        - Квартира
+        - Дом или здание
+        - Помещение в торговом центре
+        - Земельный участок
+    validations:
+      required: true
+  - type: input
+    id: seller
+    attributes:
+      label: Продавец (ник)
+    validations:
+      required: true
+  - type: input
+    id: buyer
+    attributes:
+      label: Покупатель (ник)
+    validations:
+      required: true
+  - type: textarea
+    id: object
+    attributes:
+      label: Объект
+      description: Адрес или координаты, номер квартиры/этаж, название ТЦ.
+    validations:
+      required: true
+  - type: input
+    id: price
+    attributes:
+      label: Цена (Изумруды)
+    validations:
+      required: true
+  - type: input
+    id: basis
+    attributes:
+      label: Основание права продавца
+      description: Например, «продаёт гос-во (ЗК12)», «решение суда», «постановление».
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Подтверждение
+      options:
+        - label: Сделка оформляется через GoBank (ЗК16.4), оплата производится в цифровых изумрудах.
+          required: true
