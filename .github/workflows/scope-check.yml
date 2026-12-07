@@ -7,7 +7,6 @@ permissions:
   pull-requests: write
   issues: write
   contents: read
-  members: read
 
 jobs:
   scope-check:
