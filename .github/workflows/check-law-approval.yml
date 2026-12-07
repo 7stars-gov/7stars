@@ -26,7 +26,7 @@ jobs:
         shell: bash
         run: |
           set -u
-          changed=$(git diff --name-only "origin/${{ github.base_ref }}"...HEAD -- "Законы" "Constitution 7stars.md")
+          changed=$(git -c core.quotePath=false diff --name-only "origin/${{ github.base_ref }}"...HEAD -- "Законы" "Constitution 7stars.md")
           if [ -z "$changed" ]; then
             echo "Законы не менялись, проверка не нужна."
             exit 0
@@ -50,7 +50,14 @@ jobs:
               status=1
               continue
             fi
-            if ! grep -rl --include="*.md" "$code" "Суд/Верховный суд" | xargs -r grep -il "одобрить" >/dev/null 2>&1; then
+            found=0
+            while IFS= read -r decision; do
+              if grep -il "одобрить" "$decision" >/dev/null 2>&1; then
+                found=1
+                break
+              fi
+            done < <(grep -rl --include="*.md" "$code" "Суд/Верховный суд")
+            if [ "$found" -ne 1 ]; then
               echo "::error file=$f::Нет решения Верховного суда ($code) с формулировкой «одобрить» в Суд/Верховный суд/"
               status=1
             fi
