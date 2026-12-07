@@ -1,0 +1,66 @@
+name: Обращение о нарушении воздушного режима
+description: Полёт без лицензии, взлёт вне аэропорта, нарушение высоты или запретной зоны (ЗК27, ЗК6.4)
+title: "[Авиа] "
+labels: ["ГИБДД", "авиация", "обращение", "срок 7 дней", "route:гибдд"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Обращение может подать любой гражданин, даже если он не пострадал (ЗК21.10, ЗК27.13).
+        Приложите доказательство: запись экрана, скриншот или иную фиксацию. Рассмотрение — не позднее 7 дней (ЗК21.13).
+
+        **Куда идёт заявка:** → **ГИБДД** (метка «гибдд»). Нарушения по ЗК27: полёт без лицензии, взлёт вне государственного аэропорта, запретная зона, опасный высотный режим, незарегистрированное ВС. Штрафы — ЗК6.4, изъятие — ЗК21.8.
+  - type: input
+    id: nick
+    attributes:
+      label: Ваш игровой ник (заявитель)
+    validations:
+      required: true
+  - type: input
+    id: when
+    attributes:
+      label: Дата и время по игровому времени
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Место и координаты
+      description: Город, аэропорт, улица или координаты X/Y/Z.
+    validations:
+      required: true
+  - type: dropdown
+    id: violation
+    attributes:
+      label: Вид нарушения
+      options:
+        - Полёт без действующей лицензии пилота
+        - Взлёт вне государственного аэропорта
+        - Полёт в запретной зоне
+        - Нарушение высотного режима, создавшее опасность
+        - Управление незарегистрированным воздушным судном
+        - Иное (описать ниже)
+    validations:
+      required: true
+  - type: input
+    id: aircraft
+    attributes:
+      label: Воздушное судно и пилот (если известны)
+      description: Тип, номерной знак, ник пилота.
+  - type: textarea
+    id: description
+    attributes:
+      label: Описание нарушения
+    validations:
+      required: true
+  - type: textarea
+    id: witnesses
+    attributes:
+      label: Свидетели (ники)
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Доказательства
+      description: Ссылки на запись, скриншоты или иную фиксацию. Полную непрерывную запись нужно будет предоставить по запросу ГИБДД (ЗК21.12).
+    validations:
+      required: true
